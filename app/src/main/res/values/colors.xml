@@ -1,0 +1,18 @@
+<resources>
+    <color name="colorPrimary">#004D40</color>
+    <color name="colorPrimaryDark">#00332E</color>
+    <color name="colorAccent">#FF6F00</color>
+    <color name="colorBackground">#F5F5F5</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorTextPrimary">#212121</color>
+    <color name="colorTextSecondary">#757575</color>
+    <color name="colorDivider">#E4E4E4</color>
+    <color name="colorError">#B3261E</color>
+
+    <!-- Food category placeholder colors -->
+    <color name="food_rice">#FFF3B0</color>
+    <color name="food_noodle">#FFD9A0</color>
+    <color name="food_drink">#B2EBF2</color>
+    <color name="food_snack">#FFC4B0</color>
+    <color name="food_default">#CFD8DC</color>
+</resources>

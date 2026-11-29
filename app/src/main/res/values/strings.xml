@@ -1,0 +1,118 @@
+<resources>
+    <string name="app_name">Campus Canteen</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">Fresh food, delivered to your campus</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome Back</string>
+    <string name="login_subtitle">Sign in to your account</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">Login</string>
+    <string name="tv_no_account">Don\'t have an account?</string>
+    <string name="tv_register">Register</string>
+    <string name="cb_remember">Remember me</string>
+
+    <!-- Register -->
+    <string name="register_title">Create Account</string>
+    <string name="register_subtitle">Join Campus Canteen today</string>
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_role">User Role</string>
+    <string name="label_user_role">User Role</string>
+    <string name="cb_agree">I agree to the Terms and Conditions</string>
+    <string name="btn_register">Register</string>
+    <string name="tv_have_account">Already have an account?</string>
+    <string name="tv_login">Login</string>
+    <string name="lbl_spice">Preferred Spice Level</string>
+    <string name="spice_level_value">Preferred Spice Level: %1$d/10</string>
+    <string name="spice_mild">Mild</string>
+    <string name="spice_hot">Extra hot</string>
+
+    <!-- Main -->
+    <string name="menu_title">Canteen Menu</string>
+    <string name="welcome">Welcome, %1$s (%2$s)</string>
+    <string name="action_orders">Orders</string>
+    <string name="action_profile">Profile</string>
+    <string name="action_logout">Logout</string>
+    <string name="fab_cart">Go to Cart</string>
+    <string name="menu_all">All</string>
+    <string name="menu_rice">Rice</string>
+    <string name="menu_noodle">Noodle</string>
+    <string name="menu_snack">Snack</string>
+    <string name="menu_drink">Drink</string>
+    <string name="menu_empty">No dishes in this category.</string>
+
+    <!-- Food Detail -->
+    <string name="food_detail_title">Food Detail</string>
+    <string name="btn_add_to_cart">Add to Cart</string>
+    <string name="quantity">Quantity</string>
+    <string name="subtotal">Subtotal</string>
+    <string name="subtotal_value">Subtotal: %1$s</string>
+    <string name="added_to_cart">%1$d × %2$s added to cart</string>
+    <string name="decrease_quantity">Decrease quantity</string>
+    <string name="increase_quantity">Increase quantity</string>
+    <string name="symbol_minus">−</string>
+    <string name="symbol_plus">+</string>
+    <string name="symbol_quantity_default">1</string>
+    <string name="food_not_found">Food not found</string>
+
+    <!-- Cart -->
+    <string name="cart_title">Cart</string>
+    <string name="btn_checkout">Checkout</string>
+    <string name="cart_empty_title">Your cart is empty</string>
+    <string name="cart_empty_subtitle">Browse the menu and add something tasty.</string>
+    <string name="symbol_cart">🛒</string>
+    <string name="cart_badge_overflow">99+</string>
+    <string name="btn_browse_menu">Browse Menu</string>
+    <plurals name="cart_summary">
+        <item quantity="one">1 item in your cart</item>
+        <item quantity="other">%1$d items in your cart</item>
+    </plurals>
+    <string name="total_label">Total</string>
+    <string name="each_price">%1$s each</string>
+    <string name="remove">Remove</string>
+    <string name="remove_from_cart">Remove %1$s from cart</string>
+    <string name="checkout_confirm_title">Place order?</string>
+    <string name="checkout_confirm_message">Total: %1$s\nYour order will be prepared by the canteen.</string>
+    <string name="btn_place_order">Place Order</string>
+    <string name="cancel">Cancel</string>
+    <string name="msg_order_failed">Could not place your order. Please try again.</string>
+    <string name="msg_order_success">Order placed! Total: %1$s</string>
+
+    <!-- Order History -->
+    <string name="order_history_title">Order History</string>
+    <string name="order_empty">No orders yet</string>
+    <string name="order_empty_subtitle">Your placed orders will show up here.</string>
+    <string name="order_number">Order #%1$d</string>
+    <string name="order_status_pending">Pending</string>
+    <string name="order_items_empty">No item details</string>
+    <string name="order_item_unknown">Item</string>
+    <string name="symbol_receipt">🧾</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="label_role">Role</string>
+    <string name="label_spice">Spice Preference</string>
+    <string name="btn_logout">Logout</string>
+    <string name="profile_spice_value">%1$d / 10</string>
+    <string name="logout_confirm_title">Log out?</string>
+    <string name="logout_confirm_message">You will need to sign in again to place an order.</string>
+    <string name="btn_logout_confirm">Log Out</string>
+    <string name="role_student">Student</string>
+    <string name="not_available">N/A</string>
+
+    <!-- Messages -->
+    <string name="msg_agree_terms">Please agree to the terms and conditions</string>
+    <string name="msg_register_success">Registration successful! Please login.</string>
+    <string name="msg_register_fail">Registration failed. Email may already exist.</string>
+
+    <!-- Validation -->
+    <string name="error_required">This field is required</string>
+    <string name="error_invalid_email">Enter a valid email address</string>
+    <string name="error_password_short">Password must be at least 6 characters</string>
+    <string name="error_username_short">Username must be at least 3 characters</string>
+    <string name="error_email_exists">An account with this email already exists</string>
+    <string name="error_invalid_credentials">Incorrect email or password</string>
+</resources>
