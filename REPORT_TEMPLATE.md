@@ -6,7 +6,7 @@
 **Study Program:** Informatics / Information Systems  
 **Deadline:** 22 Dec 2026, 23:59  
 **Team Members (2–3):**  
-1. ______________________ (NIM: __________)  
+1. Muhammad Azka Hafizh (NIM: [redacted])  
 2. ______________________ (NIM: __________)  
 3. ______________________ (NIM: __________)  
 
