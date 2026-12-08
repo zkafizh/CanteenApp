@@ -33,10 +33,17 @@ Campus canteen queues are slow when customers order at the counter. This project
 | UI | AndroidX AppCompat, Material Components, RecyclerView |
 | Database | SQLite via `SQLiteOpenHelper` |
 | Build | Android Gradle Plugin 9.5.3, Gradle 9.6.0 |
-| JDK | JDK 17+ (tested with JDK 25) |
-| Android SDK | compileSdk/targetSdk 37, minSdk 24 |
+| JDK | JDK 25 for Android Studio 2026.2.2; Java source/target 17 |
+| Android SDK | compileSdk/targetSdk 37, Build-Tools 37.0.0, minSdk 24 |
 
 No online service, external database, or web framework is used.
+
+## Requirements
+
+- Android Studio 2026.2.2 (verified installed version) with JDK 25.
+- Android SDK Platform 37 and Build-Tools 37.0.0.
+- Gradle 9.6.0 through the included Gradle Wrapper.
+- An Android device or emulator running Android 7.0 (API 24) or newer.
 
 ## Application Workflow
 
@@ -91,7 +98,7 @@ The database version is **3**. The upgrade from the previous version is versione
 
 1. Open the `CanteenApp` folder in Android Studio. Open the folder containing `settings.gradle.kts`.
 2. Allow Gradle sync to download Gradle 9.6.0 and resolve the AndroidX dependencies.
-3. Use a device or emulator running Android 7.0 (API 24) or newer. The tested emulator is API 37.
+3. Use a device or emulator running Android 7.0 (API 24) or newer. The application was verified on an Android API 37 emulator.
 4. Run the `app` configuration.
 5. On first launch, register a demo account and sign in. The food menu is seeded automatically.
 
@@ -103,6 +110,10 @@ The database version is **3**. The upgrade from the previous version is versione
 ./gradlew :app:lintDebug
 ./gradlew :app:connectedDebugAndroidTest
 ```
+
+### Verified toolchain
+
+The final source builds from a clean Gradle extraction with Android Studio 2026.2.2 (AI-262.10968.63.2622.16840690), Android SDK Platform 37, Build-Tools 37.0.0, Android Gradle Plugin 9.5.3, Gradle 9.6.0, and JDK 25.
 
 ## Current Limitations
 
@@ -141,7 +152,7 @@ app/src/main/java/com/example/canteenapp/
 ## Screenshots and Report
 
 - Screenshots: `docs/screenshots/`
-- Report source: `REPORT_TEMPLATE.md`
+- Report source: `PROJECT_REPORT.md`
 - Editable report: `docs/CanteenApp_Project_Report.docx`
 
 ## Academic Integrity

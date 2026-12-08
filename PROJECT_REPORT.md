@@ -166,7 +166,7 @@ Stores the last email and the optional remembered email in SharedPreferences. Lo
 
 ## 6. Application Screenshots
 
-All screenshots below were captured from the application running on an Android 37 emulator.
+All screenshots below were captured from the application running on an Android API 37 emulator.
 
 ### 6.1 Splash Screen
 
@@ -221,7 +221,7 @@ The notice at the top states that the order status is a local demo and that no r
 | `./gradlew :app:testDebugUnitTest` | Unit tests | 3/3 passed |
 | `./gradlew :app:connectedDebugAndroidTest` | Instrumentation | 4/4 passed on API 37 emulator |
 
-The remaining lint warnings are advisory: the intentionally retained custom splash screen (course requirement), a suggested Gradle wrapper update, two nested-weight layout notices, and three small-list `notifyDataSetChanged` notices.
+The remaining lint warnings are advisory: the intentionally retained custom splash screen, a suggested Gradle wrapper update, two nested-weight layout notices, and three small-list `notifyDataSetChanged` notices.
 
 ### Database Migration Verification
 
