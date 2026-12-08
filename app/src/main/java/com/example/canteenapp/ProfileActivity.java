@@ -36,7 +36,6 @@ public class ProfileActivity extends BaseActivity {
         db = new DatabaseHelper(this);
         session = new SessionManager(this);
         userEmail = getIntent().getStringExtra("USER_EMAIL");
-        if (TextUtils.isEmpty(userEmail)) userEmail = CartSession.getOwner();
 
         if (TextUtils.isEmpty(userEmail) || db.getUserId(userEmail) == -1) {
             goToLogin();
@@ -62,7 +61,7 @@ public class ProfileActivity extends BaseActivity {
     }
 
     private void loadProfile() {
-        String name = db.getUsername(userEmail);
+        String name = db.getFullName(userEmail);
         String role = db.getUserRole(userEmail);
         int spiceLevel = db.getSpiceLevel(userEmail);
 
@@ -89,8 +88,6 @@ public class ProfileActivity extends BaseActivity {
 
     private void logout() {
         session.logout();
-        CartSession.clear();
-        CartSession.setOwner(null);
         goToLogin();
     }
 

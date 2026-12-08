@@ -92,11 +92,10 @@ public class LoginActivity extends BaseActivity {
 
         if (db.checkUser(email, password)) {
             session.login(email, cbRemember.isChecked());
-            CartSession.setOwner(email);
 
             Intent intent = new Intent(LoginActivity.this, MainActivity.class);
             intent.putExtra("USER_EMAIL", email);
-            intent.putExtra("USER_NAME", db.getUsername(email));
+            intent.putExtra("USER_NAME", db.getFullName(email));
             intent.putExtra("USER_ROLE", db.getUserRole(email));
             startActivity(intent);
             finish();

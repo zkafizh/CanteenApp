@@ -1,4 +1,4 @@
-// Top-level build file — AGP 9.0.x new DSL (Gradle 9.1, JDK 25)
+// Top-level build file - Android Gradle Plugin 9.5.x, Gradle 9.6, JDK 17+
 plugins {
-    id("com.android.application") version "9.0.1" apply false
+    id("com.android.application") version "9.5.3" apply false
 }

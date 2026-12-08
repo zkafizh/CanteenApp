@@ -22,6 +22,10 @@
     <string name="hint_role">User Role</string>
     <string name="label_user_role">User Role</string>
     <string name="cb_agree">I agree to the Terms and Conditions</string>
+    <string name="terms_link">Read Terms and Conditions</string>
+    <string name="terms_title">Terms and Conditions</string>
+    <string name="terms_body">Campus Canteen is a local academic project. Orders and account data are stored only on this device, not sent to a real canteen. Use a demo account and do not enter sensitive personal information. Data can be removed by clearing app storage or uninstalling the app. The application is provided for coursework and may be modified by its authors.</string>
+    <string name="terms_close">Close</string>
     <string name="btn_register">Register</string>
     <string name="tv_have_account">Already have an account?</string>
     <string name="tv_login">Login</string>
@@ -51,6 +55,7 @@
     <string name="subtotal">Subtotal</string>
     <string name="subtotal_value">Subtotal: %1$s</string>
     <string name="added_to_cart">%1$d × %2$s added to cart</string>
+    <string name="msg_cart_failed">Could not add this item to the cart.</string>
     <string name="decrease_quantity">Decrease quantity</string>
     <string name="increase_quantity">Increase quantity</string>
     <string name="symbol_minus">−</string>
@@ -75,7 +80,7 @@
     <string name="remove">Remove</string>
     <string name="remove_from_cart">Remove %1$s from cart</string>
     <string name="checkout_confirm_title">Place order?</string>
-    <string name="checkout_confirm_message">Total: %1$s\nYour order will be prepared by the canteen.</string>
+    <string name="checkout_confirm_message">Total: %1$s\nThis demo saves the order locally; no real canteen is connected.</string>
     <string name="btn_place_order">Place Order</string>
     <string name="cancel">Cancel</string>
     <string name="msg_order_failed">Could not place your order. Please try again.</string>
@@ -87,6 +92,10 @@
     <string name="order_empty_subtitle">Your placed orders will show up here.</string>
     <string name="order_number">Order #%1$d</string>
     <string name="order_status_pending">Pending</string>
+    <string name="order_status_completed">Completed</string>
+    <string name="order_mark_received">Mark as received</string>
+    <string name="order_local_notice">Local demo status - no real canteen system is connected.</string>
+    <string name="order_spice_note">Spice preference: %1$d/10</string>
     <string name="order_items_empty">No item details</string>
     <string name="order_item_unknown">Item</string>
     <string name="symbol_receipt">🧾</string>

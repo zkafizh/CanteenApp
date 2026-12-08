@@ -19,6 +19,7 @@ public class FoodDetailActivity extends BaseActivity {
     private DatabaseHelper db;
     private Food food;
     private String userEmail;
+    private int userId = -1;
     private int quantity = 1;
 
     @Override
@@ -35,8 +36,11 @@ public class FoodDetailActivity extends BaseActivity {
 
         db = new DatabaseHelper(this);
         userEmail = getIntent().getStringExtra("USER_EMAIL");
-        if (TextUtils.isEmpty(userEmail)) userEmail = CartSession.getOwner();
-        if (!TextUtils.isEmpty(userEmail)) CartSession.setOwner(userEmail);
+        userId = TextUtils.isEmpty(userEmail) ? -1 : db.getUserId(userEmail);
+        if (userId == -1) {
+            goToLogin();
+            return;
+        }
 
         tvName = findViewById(R.id.tvName);
         tvDesc = findViewById(R.id.tvDesc);
@@ -78,21 +82,24 @@ public class FoodDetailActivity extends BaseActivity {
         });
 
         btnPlus.setOnClickListener(v -> {
-            if (quantity < CartSession.MAX_QUANTITY) {
+            if (quantity < CartItem.MAX_QUANTITY) {
                 quantity++;
                 updateQuantityUi();
             }
         });
 
         btnAddToCart.setOnClickListener(v -> {
-            CartSession.addItem(food.getId(), food.getName(), food.getPrice(), quantity);
-            Toast.makeText(this,
-                    getString(R.string.added_to_cart, quantity, food.getName()),
-                    Toast.LENGTH_SHORT).show();
+            if (db.addToCart(userId, food.getId(), quantity)) {
+                Toast.makeText(this,
+                        getString(R.string.added_to_cart, quantity, food.getName()),
+                        Toast.LENGTH_SHORT).show();
 
-            Intent intent = new Intent(FoodDetailActivity.this, CartActivity.class);
-            intent.putExtra("USER_EMAIL", userEmail);
-            startActivity(intent);
+                Intent intent = new Intent(FoodDetailActivity.this, CartActivity.class);
+                intent.putExtra("USER_EMAIL", userEmail);
+                startActivity(intent);
+            } else {
+                Toast.makeText(this, R.string.msg_cart_failed, Toast.LENGTH_SHORT).show();
+            }
         });
     }
 
@@ -100,10 +107,17 @@ public class FoodDetailActivity extends BaseActivity {
         tvQty.setText(String.valueOf(quantity));
         btnMinus.setEnabled(quantity > 1);
         btnMinus.setAlpha(quantity > 1 ? 1f : 0.4f);
-        btnPlus.setEnabled(quantity < CartSession.MAX_QUANTITY);
-        btnPlus.setAlpha(quantity < CartSession.MAX_QUANTITY ? 1f : 0.4f);
+        btnPlus.setEnabled(quantity < CartItem.MAX_QUANTITY);
+        btnPlus.setAlpha(quantity < CartItem.MAX_QUANTITY ? 1f : 0.4f);
         tvSubtotal.setText(getString(R.string.subtotal_value,
                 Money.rupiah(food.getPrice() * quantity)));
+    }
+
+    private void goToLogin() {
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 
     @Override

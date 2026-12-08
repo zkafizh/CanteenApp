@@ -1,103 +1,153 @@
-# Campus Canteen Food Ordering App
+# Campus Canteen
 
-A fully working native Android application (Java + SQLite) for ordering food from a campus canteen. Built as a semester project for Mobile Application Development.
+A native Android food-ordering application for a campus canteen. The app is written in Java and uses a local SQLite database. It was developed as a Mobile Application Development course project for Semester 20261.
+
+**Team:** Muhammad Azka Hafizh ([redacted]), Maulana Dzikri ([redacted]), Shofiyah ([redacted])  
+**Class:** MIT - 2 2025  
+**Repository:** https://github.com/zkafizh/MobileAppDev-CanteenApp
+
+## Problem Addressed
+
+Campus canteen queues are slow when customers order at the counter. This project demonstrates a simple Android workflow for browsing a menu, checking item details, building a cart, placing an order, and reviewing order history. The application is a local academic prototype: it does not connect to a real canteen or vendor system.
 
 ## Features
 
-- **Splash screen** on launch with automatic sign-in when "Remember me" is set
-- **Login & Register** — register screen implements a form with all 6 required components:
-  - Text Input (Full Name, Username, Email)
-  - Password input with show/hide toggle and inline validation
-  - Spinner (User Role: Student / Staff / Lecturer)
-  - Checkbox (Agree to Terms & Conditions)
-  - Button (Register)
-  - SeekBar (Preferred Spice Level 1–10, defaults to 5)
-- **Food menu** with category filter chips, prices, and category-tinted cards (RecyclerView grid)
-- **Food detail** with quantity selector, live subtotal, and Add to Cart
-- **Shopping cart** with per-item quantity controls, remove action, live total, empty state, and order confirmation
-- **Cart badge** on the floating action button showing the number of items
-- **Order placement** saved to SQLite in a single transaction
-- **Order history** per user, showing ordered items, date, status, and total
-- **Profile** screen with initials avatar, user info, spice preference, and confirmed logout
-- **Persistent session** — "Remember me" uses SharedPreferences; logout clears the saved session and cart
-- **Android 15/16 edge-to-edge support** — system bar insets are applied on every screen
+- Splash screen with optional automatic sign-in after using **Remember me**.
+- Registration form with all six required components: text input, password input, spinner, checkbox, button, and SeekBar.
+- Login with email/password validation and a password visibility toggle.
+- PBKDF2 password hashing (salted, per-user) with a non-destructive migration for older plaintext passwords.
+- Food menu with category filters, prices, and a two-column card grid.
+- Food detail screen with quantity controls and a live subtotal.
+- Persistent, per-user shopping cart stored in SQLite.
+- Quantity validation (1-99), duplicate protection, item removal, and live totals.
+- Checkout confirmation and transactional order placement.
+- Order history with ordered items, local status, spice preparation note, and **Mark as received** action.
+- Profile screen with full name, email, role, and spice preference.
+- Edge-to-edge layout handling for Android 15+ and a compact layout verified on a 360 x 640 dp screen.
 
-## Requirements Coverage
+## Technology Stack
+
+| Component | Version / Choice |
+|-----------|------------------|
+| Language | Java 17 source/target compatibility |
+| UI | AndroidX AppCompat, Material Components, RecyclerView |
+| Database | SQLite via `SQLiteOpenHelper` |
+| Build | Android Gradle Plugin 9.5.3, Gradle 9.6.0 |
+| JDK | JDK 17+ (tested with JDK 25) |
+| Android SDK | compileSdk/targetSdk 37, minSdk 24 |
+
+No online service, external database, or web framework is used.
+
+## Application Workflow
+
+1. The app opens on a splash screen, then opens Login unless a remembered session exists.
+2. A new user registers with name, username, email, password, role, terms agreement, and spice preference.
+3. The user signs in and lands on the canteen menu.
+4. Category chips filter the menu; selecting a card opens Food Detail.
+5. The user chooses a quantity and adds the item to a persistent cart.
+6. The cart can be edited or cleared item by item; total and item count update immediately.
+7. Checkout writes the order and order items in one transaction and clears only that user's cart.
+8. Order History shows local order details. **Mark as received** changes a Pending order to Completed in the local database.
+9. Profile shows account and spice-preference data; Logout clears the remembered session but keeps the user's cart for the next login.
+
+## Mandatory Course Requirements
 
 | Requirement | Implementation |
 |-------------|----------------|
-| Intent and Activity | 8 Activities; Intents used to switch screens and pass extras (user email, food id) |
-| Form with 6 components | `RegisterActivity` + `activity_register.xml` — TextInput, Password, Spinner, Checkbox, Button, SeekBar |
-| Database | SQLite via `DatabaseHelper` (users, foods, orders, order_items tables) |
-| Workflow & aesthetics | Material Design theme, Toolbar, CardView, FAB, splash screen, consistent colors |
+| Intent and Activity | Eight activities: Splash, Login, Register, Main, Food Detail, Cart, Order History, Profile. User email and food IDs are passed with Intent extras. |
+| Form with six components | `RegisterActivity` / `activity_register.xml`: text inputs, password input, role Spinner, terms Checkbox, Register Button, and spice SeekBar. |
+| SQLite database | `DatabaseHelper` stores users, foods, orders, order items, and cart items. |
+| Functional workflow | Register → Login → Menu → Detail → Cart → Checkout → Order History → Profile. |
+| UI design | Material components, consistent green/orange palette, cards, chips, toolbars, and edge-to-edge system bar handling. |
 
-## Tech Stack
+## Database Overview
 
-- Language: Java
-- Database: SQLite (Android `SQLiteOpenHelper`)
-- UI: AndroidX AppCompat, Material Components, RecyclerView, CardView
-- Build: Android Gradle Plugin 9.0.1, Gradle 9.1.0, JDK 17+ (tested on JDK 25)
-- Min SDK: 24 | Target/Compile SDK: 36
+The database version is **3**. The upgrade from the previous version is versioned and non-destructive:
 
-## How to Run
+- Adds `users.password_hash`.
+- Adds `orders.notes`.
+- Creates `cart_items`.
+- Migrates legacy plaintext passwords to PBKDF2 hashes.
+- Preserves existing users, orders, and order items.
 
-1. Open the **`CanteenApp`** folder in **Android Studio** (`File → Open`).
-   - Open the folder that contains `settings.gradle.kts` — **not** its parent.
-2. Wait for Gradle sync to finish. If prompted to install SDK Platform 36 / Build-Tools 36, accept.
-3. Connect an Android device or start an emulator (API 24+).
-4. Click **Run** (Shift+F10).
+| Table | Purpose | Key Columns |
+|-------|---------|-------------|
+| `users` | Accounts | `id`, `full_name`, `username`, `email` (unique), `password` (legacy nullable), `password_hash`, `role`, `spice_level` |
+| `foods` | Seeded menu | `id`, `name`, `description`, `price`, `category` |
+| `orders` | Placed orders | `id`, `user_id`, `total`, `status`, `date`, `notes` |
+| `order_items` | Order lines | `id`, `order_id`, `food_id`, `quantity`, `price` |
+| `cart_items` | Persistent carts | `id`, `user_id`, `food_id`, `quantity`, unique (`user_id`, `food_id`) |
 
-### First-time login
-The app seeds the food menu automatically on first install. Register a new account via the Register screen, then log in.
+`cart_items` uses declared foreign keys and a quantity CHECK constraint. Foreign keys are enabled with `PRAGMA foreign_keys=ON`. The legacy `orders.user_id`, `order_items.order_id`, and `order_items.food_id` relationships are logical and maintained by application code.
 
-## Troubleshooting
+### Password Security
 
-### App shows only "Hello World" / a blank default screen
-This means an **old/default app is still installed**, or the wrong folder was opened.
-1. In Android Studio: **Build → Clean Project**, then **Build → Rebuild Project**.
-2. **Uninstall the app** from the device/emulator (Settings → Apps → Campus Canteen → Uninstall), then Run again.
-3. Confirm the launcher screen is `SplashScreenActivity` (it is set in `AndroidManifest.xml`).
-4. Make sure you opened the folder containing `settings.gradle.kts`.
+- New passwords are stored as PBKDF2-HMAC-SHA256 hashes with 120,000 iterations, a random 16-byte salt, and a 256-bit derived key.
+- The implementation falls back to PBKDF2-HMAC-SHA1 only on Android versions where SHA-256 PBKDF2 is unavailable.
+- Existing plaintext passwords are hashed during the database upgrade and the legacy column is cleared. Accounts are not deleted.
+- No password value is written to logs.
 
-### Gradle sync fails / JDK version error
-Use Android Studio's bundled JDK (JDK 25 for recent versions). Set it in
-**Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JDK**.
-Gradle 9.1.0 + AGP 9.0.1 require JDK 17 or newer.
+## Installation and Running
 
-## GitHub Repository
+1. Open the `CanteenApp` folder in Android Studio. Open the folder containing `settings.gradle.kts`.
+2. Allow Gradle sync to download Gradle 9.6.0 and resolve the AndroidX dependencies.
+3. Use a device or emulator running Android 7.0 (API 24) or newer. The tested emulator is API 37.
+4. Run the `app` configuration.
+5. On first launch, register a demo account and sign in. The food menu is seeded automatically.
 
-**https://github.com/zkafizh/MobileAppDev-CanteenApp** (private)
+### Build and Test Commands
 
-Add your team members (2–3 persons) as collaborators, then include the
-repository link in your report.
+```bash
+./gradlew clean :app:assembleDebug
+./gradlew :app:testDebugUnitTest
+./gradlew :app:lintDebug
+./gradlew :app:connectedDebugAndroidTest
+```
 
-## Report Submission
+## Current Limitations
 
-See `REPORT_TEMPLATE.md` for the short report structure (screenshots, code explanation, GitHub link).
-
-**Deadline:** 22 Dec 2026, 23:59
+- The application is a local prototype. **No order is transmitted to a real canteen, vendor, or payment system.**
+- Order status is a local simulation: Pending and Completed are changed manually through the app. There is no real kitchen workflow or real-time tracking.
+- Data is stored on the device only. Uninstalling the app or clearing app data removes accounts and orders.
+- The project uses a single local database; there is no server synchronization, multi-device support, or account recovery.
+- Passwords are hashed with PBKDF2; this is appropriate for the course scope but the app is not presented as production-grade authentication.
+- Legacy database accounts are migrated when the database is upgraded. The legacy `password` column remains in the schema for compatibility but is cleared after successful migration.
 
 ## Project Structure
 
 ```
 app/src/main/java/com/example/canteenapp/
-├── BaseActivity.java        # Edge-to-edge window insets and system bar styling
-├── DatabaseHelper.java      # SQLite database (users, foods, orders, order_items)
-├── Food.java                # Model
-├── Order.java               # Model
-├── OrderItem.java           # Model used by order history
-├── User.java                # Model
-├── CartSession.java         # In-memory shopping cart, bound to the signed-in user
-├── SessionManager.java      # SharedPreferences "Remember me" session
-├── Money.java               # Rupiah formatting helper
-├── FoodVisuals.java         # Category colors and emoji
+├── BaseActivity.java          # Edge-to-edge insets and system bar handling
+├── DatabaseHelper.java        # SQLite schema, migrations, carts, orders, password checks
+├── PasswordUtils.java         # PBKDF2 hashing and verification
+├── SessionManager.java        # Remember Me / last-email preferences
+├── CartItem.java              # Cart model
+├── Food.java                  # Menu model
+├── Order.java                 # Order model
+├── OrderItem.java             # Order-line model
+├── Money.java                 # Rupiah formatting
+├── FoodVisuals.java           # Category colors and emoji
 ├── SplashScreenActivity.java
 ├── LoginActivity.java
-├── RegisterActivity.java    # Form with all 6 required components
-├── MainActivity.java        # Food menu home with category filters and cart badge
+├── RegisterActivity.java
+├── MainActivity.java
 ├── FoodAdapter.java
 ├── FoodDetailActivity.java
 ├── CartActivity.java
 ├── OrderHistoryActivity.java
 └── ProfileActivity.java
 ```
+
+## Screenshots and Report
+
+- Screenshots: `docs/screenshots/`
+- Report source: `REPORT_TEMPLATE.md`
+- Editable report: `docs/CanteenApp_Project_Report.docx`
+
+## Academic Integrity
+
+This repository is coursework for the Mobile Application Development project. Do not submit it as your own work.
+
+## Repository
+
+https://github.com/zkafizh/MobileAppDev-CanteenApp (private; add collaborators as required)

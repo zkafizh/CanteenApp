@@ -30,6 +30,7 @@ public class MainActivity extends BaseActivity {
     private final List<Food> foodList = new ArrayList<>();
     private DatabaseHelper db;
     private String userEmail, userName, userRole;
+    private int userId = -1;
     private ChipGroup chipGroup;
     private TextView tvCartBadge;
     private String activeCategory;
@@ -42,12 +43,10 @@ public class MainActivity extends BaseActivity {
         db = new DatabaseHelper(this);
         readUserFromIntent();
 
-        if (TextUtils.isEmpty(userEmail) || db.getUserId(userEmail) == -1) {
+        if (TextUtils.isEmpty(userEmail) || userId == -1) {
             goToLogin();
             return;
         }
-
-        CartSession.setOwner(userEmail);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -89,7 +88,8 @@ public class MainActivity extends BaseActivity {
         userRole = getIntent().getStringExtra("USER_ROLE");
 
         if (!TextUtils.isEmpty(userEmail)) {
-            if (TextUtils.isEmpty(userName)) userName = db.getUsername(userEmail);
+            userId = db.getUserId(userEmail);
+            if (TextUtils.isEmpty(userName)) userName = db.getFullName(userEmail);
             if (TextUtils.isEmpty(userRole)) userRole = db.getUserRole(userEmail);
         }
     }
@@ -99,11 +99,10 @@ public class MainActivity extends BaseActivity {
         super.onNewIntent(intent);
         setIntent(intent);
         readUserFromIntent();
-        if (TextUtils.isEmpty(userEmail) || db.getUserId(userEmail) == -1) {
+        if (TextUtils.isEmpty(userEmail) || userId == -1) {
             goToLogin();
             return;
         }
-        CartSession.setOwner(userEmail);
         updateWelcome();
         refreshFoods();
     }
@@ -142,7 +141,7 @@ public class MainActivity extends BaseActivity {
     }
 
     private void updateCartBadge() {
-        int count = CartSession.getItemCount();
+        int count = userId == -1 ? 0 : db.getCartQuantityTotal(userId);
         if (count == 0) {
             tvCartBadge.setVisibility(View.GONE);
         } else {
@@ -158,7 +157,6 @@ public class MainActivity extends BaseActivity {
         if (adapter == null) return;
         refreshFoods();
         updateCartBadge();
-        if (!TextUtils.isEmpty(userEmail)) CartSession.setOwner(userEmail);
     }
 
     @Override
@@ -200,8 +198,6 @@ public class MainActivity extends BaseActivity {
 
     private void logout() {
         new SessionManager(this).logout();
-        CartSession.clear();
-        CartSession.setOwner(null);
         goToLogin();
     }
 

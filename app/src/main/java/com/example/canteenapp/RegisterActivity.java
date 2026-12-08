@@ -15,6 +15,7 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.Locale;
@@ -86,6 +87,9 @@ public class RegisterActivity extends BaseActivity {
             public void onStopTrackingTouch(SeekBar seekBar) { }
         });
 
+        TextView tvTermsLink = findViewById(R.id.tvTermsLink);
+        tvTermsLink.setOnClickListener(v -> showTermsDialog());
+
         btnRegister.setOnClickListener(v -> attemptRegister());
         TextView tvLogin = findViewById(R.id.tvLogin);
         tvLogin.setOnClickListener(v -> finish());
@@ -93,6 +97,14 @@ public class RegisterActivity extends BaseActivity {
 
     private void updateSpiceLabel() {
         tvSpiceValue.setText(getString(R.string.spice_level_value, spiceLevel));
+    }
+
+    private void showTermsDialog() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.terms_title)
+                .setMessage(R.string.terms_body)
+                .setPositiveButton(R.string.terms_close, null)
+                .show();
     }
 
     private void attemptRegister() {

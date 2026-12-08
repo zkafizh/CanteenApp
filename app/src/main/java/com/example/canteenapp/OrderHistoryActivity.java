@@ -15,6 +15,8 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.button.MaterialButton;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,7 +44,6 @@ public class OrderHistoryActivity extends BaseActivity {
 
         db = new DatabaseHelper(this);
         userEmail = getIntent().getStringExtra("USER_EMAIL");
-        if (TextUtils.isEmpty(userEmail)) userEmail = CartSession.getOwner();
         userId = TextUtils.isEmpty(userEmail) ? -1 : db.getUserId(userEmail);
 
         if (userId == -1) {
@@ -123,14 +124,31 @@ public class OrderHistoryActivity extends BaseActivity {
             holder.tvDate.setText(order.getDate());
             holder.tvTotal.setText(Money.rupiah(order.getTotal()));
 
-            String status = order.getStatus();
-            if (DatabaseHelper.STATUS_PENDING.equalsIgnoreCase(status)) {
+            if (TextUtils.isEmpty(order.getNotes())) {
+                holder.tvNote.setVisibility(View.GONE);
+            } else {
+                holder.tvNote.setVisibility(View.VISIBLE);
+                holder.tvNote.setText(order.getNotes());
+            }
+
+            boolean pending = DatabaseHelper.STATUS_PENDING.equalsIgnoreCase(order.getStatus());
+            if (pending) {
                 holder.tvStatus.setText(R.string.order_status_pending);
                 stylePill(holder.tvStatus, 0xFFFFE0B2, 0xFFB45F06);
             } else {
-                holder.tvStatus.setText(status != null ? status : getString(R.string.not_available));
+                holder.tvStatus.setText(DatabaseHelper.STATUS_COMPLETED.equalsIgnoreCase(order.getStatus())
+                        ? getString(R.string.order_status_completed)
+                        : (order.getStatus() != null ? order.getStatus() : getString(R.string.not_available)));
                 stylePill(holder.tvStatus, 0xFFC8E6C9, 0xFF1B5E20);
             }
+
+            holder.btnMarkReceived.setVisibility(pending ? View.VISIBLE : View.GONE);
+            holder.btnMarkReceived.setOnClickListener(v -> {
+                if (db.updateOrderStatus(order.getId(), userId,
+                        DatabaseHelper.STATUS_COMPLETED)) {
+                    loadOrders();
+                }
+            });
 
             if (row.items.isEmpty()) {
                 holder.tvItems.setText(R.string.order_items_empty);
@@ -140,7 +158,8 @@ public class OrderHistoryActivity extends BaseActivity {
                     if (sb.length() > 0) sb.append('\n');
                     String itemName = TextUtils.isEmpty(item.getName())
                             ? getString(R.string.order_item_unknown) : item.getName();
-                    sb.append(item.getQuantity()).append("× ").append(itemName);
+                    sb.append(item.getQuantity()).append("× ").append(itemName)
+                            .append("  ·  ").append(Money.rupiah(item.getSubtotal()));
                 }
                 holder.tvItems.setText(sb.toString());
             }
@@ -160,7 +179,8 @@ public class OrderHistoryActivity extends BaseActivity {
         }
 
         class OrderViewHolder extends RecyclerView.ViewHolder {
-            TextView tvTitle, tvStatus, tvDate, tvItems, tvTotal;
+            TextView tvTitle, tvStatus, tvDate, tvItems, tvNote, tvTotal;
+            MaterialButton btnMarkReceived;
 
             OrderViewHolder(@NonNull View itemView) {
                 super(itemView);
@@ -168,7 +188,9 @@ public class OrderHistoryActivity extends BaseActivity {
                 tvStatus = itemView.findViewById(R.id.tvOrderStatus);
                 tvDate = itemView.findViewById(R.id.tvOrderDate);
                 tvItems = itemView.findViewById(R.id.tvOrderItems);
+                tvNote = itemView.findViewById(R.id.tvOrderNote);
                 tvTotal = itemView.findViewById(R.id.tvOrderTotal);
+                btnMarkReceived = itemView.findViewById(R.id.btnMarkReceived);
             }
         }
     }

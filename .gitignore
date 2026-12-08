@@ -15,3 +15,12 @@ build/
 *.apk
 *.aab
 *.hprof
+
+# Signing keys and local secrets
+*.jks
+*.keystore
+*.p12
+keystore.properties
+secrets.properties
+.env
+.env.*
