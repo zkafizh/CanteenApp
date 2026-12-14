@@ -10,11 +10,11 @@
 
 **Team Members**
 
-| Name | Student ID |
-|------|------------|
-| Muhammad Azka Hafizh | [redacted] |
-| Maulana Dzikri | [redacted] |
-| Shofiyah | [redacted] |
+| Name |
+|------|
+| Muhammad Azka Hafizh |
+| Maulana Dzikri |
+| Shofiyah |
 
 **GitHub Repository:** https://github.com/zkafizh/CanteenApp
 

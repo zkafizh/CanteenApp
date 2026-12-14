@@ -24,3 +24,6 @@ keystore.properties
 secrets.properties
 .env
 .env.*
+
+# Academic coursework report kept local (contains student IDs)
+docs/CanteenApp_Project_Report.docx

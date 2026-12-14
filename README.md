@@ -2,7 +2,7 @@
 
 A native Android food-ordering application for a campus canteen. The app is written in Java and uses a local SQLite database. It was developed as a Mobile Application Development course project for Semester 20261.
 
-**Team:** Muhammad Azka Hafizh ([redacted]), Maulana Dzikri ([redacted]), Shofiyah ([redacted])  
+**Team:** Muhammad Azka Hafizh, Maulana Dzikri, Shofiyah  
 **Class:** MIT - 2 2025  
 **Repository:** https://github.com/zkafizh/CanteenApp
 
@@ -153,7 +153,6 @@ app/src/main/java/com/example/canteenapp/
 
 - Screenshots: `docs/screenshots/`
 - Report source: `PROJECT_REPORT.md`
-- Editable report: `docs/CanteenApp_Project_Report.docx`
 - Public project report: [`docs/CanteenApp_Public_Report.pdf`](docs/CanteenApp_Public_Report.pdf)
 
 ## Academic Integrity
