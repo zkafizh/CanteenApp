@@ -4,7 +4,7 @@ A native Android food-ordering application for a campus canteen. The app is writ
 
 **Team:** Muhammad Azka Hafizh ([redacted]), Maulana Dzikri ([redacted]), Shofiyah ([redacted])  
 **Class:** MIT - 2 2025  
-**Repository:** https://github.com/zkafizh/MobileAppDev-CanteenApp
+**Repository:** https://github.com/zkafizh/CanteenApp
 
 ## Problem Addressed
 
@@ -154,6 +154,7 @@ app/src/main/java/com/example/canteenapp/
 - Screenshots: `docs/screenshots/`
 - Report source: `PROJECT_REPORT.md`
 - Editable report: `docs/CanteenApp_Project_Report.docx`
+- Public project report: [`docs/CanteenApp_Public_Report.pdf`](docs/CanteenApp_Public_Report.pdf)
 
 ## Academic Integrity
 
@@ -161,4 +162,4 @@ This repository is coursework for the Mobile Application Development project. Do
 
 ## Repository
 
-https://github.com/zkafizh/MobileAppDev-CanteenApp (private; add collaborators as required)
+https://github.com/zkafizh/CanteenApp

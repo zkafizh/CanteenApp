@@ -16,7 +16,7 @@
 | Maulana Dzikri | [redacted] |
 | Shofiyah | [redacted] |
 
-**GitHub Repository:** https://github.com/zkafizh/MobileAppDev-CanteenApp
+**GitHub Repository:** https://github.com/zkafizh/CanteenApp
 
 ---
 
@@ -267,7 +267,7 @@ No test was marked passed unless it was executed.
 
 ## 8. GitHub Repository
 
-**Repository:** https://github.com/zkafizh/MobileAppDev-CanteenApp
+**Repository:** https://github.com/zkafizh/CanteenApp
 
 The repository contains the source code, Gradle files, Android resources, tests, screenshots, README, and this report. Build outputs and local machine files are excluded by `.gitignore`.
 
